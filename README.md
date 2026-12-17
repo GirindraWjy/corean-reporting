@@ -24,3 +24,7 @@ jalankan `python -m unittest tests.test_engine`). Proxy ndmsl dibatasi 10 query/
   Batas ada di `sanity/settings.py`: `BATCH_SIZE`, `PAUSE_BETWEEN_BATCHES`, `MAX_THREADS_PER_QUERY`, `RATE_LIMIT_PER_MIN`.
   Query Postgres dibatasi `statement_timeout` 3 menit.
 - Log tabel yang sedang dieksekusi: konsol dan `output/logs/sanity_*.log`.
+
+## Kategori weekly
+Tidak mengikuti rentang perintah: selalu 5 minggu ISO penuh terakhir sebelum minggu berjalan
+(`WEEKLY_LOOKBACK` di `sanity/settings.py`).

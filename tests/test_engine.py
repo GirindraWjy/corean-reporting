@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from sanity.engine import SideResult, TableRow, evaluate, make_periods
+from sanity.engine import SideResult, TableRow, evaluate, last_full_weeks, make_periods
 
 D = [date(2026, 1, 1), date(2026, 1, 2)]
 
@@ -67,6 +67,10 @@ class T(unittest.TestCase):
 
     def test_weekly(self):
         self.assertEqual(make_periods(date(2026, 1, 1), date(2026, 1, 14), True), [202601, 202602, 202603])
+
+    def test_last_full_weeks_excludes_current(self):
+        self.assertEqual(last_full_weeks(date(2026, 12, 17), 5), [202646, 202647, 202648, 202649, 202650])
+        self.assertEqual(last_full_weeks(date(2026, 1, 7), 3), [202551, 202552, 202601])
 
 
 if __name__ == "__main__":

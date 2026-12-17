@@ -99,6 +99,12 @@ def make_periods(start: date, end: date, weekly: bool) -> list[Period]:
     return out
 
 
+def last_full_weeks(today: date, count: int) -> list[int]:
+    """`count` minggu ISO (yyyyww) sebelum minggu berjalan, urut dari yang terlama."""
+    monday = today - timedelta(days=today.weekday())
+    return make_periods(monday - timedelta(weeks=count), monday - timedelta(days=1), True)
+
+
 def label(p: Period) -> str:
     return p.isoformat() if isinstance(p, date) else f"W{p}"
 

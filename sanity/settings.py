@@ -22,6 +22,10 @@ BATCH_SIZE = {"default": 5, "ndmsl": 8}   # jumlah tabel per request
 PAUSE_BETWEEN_BATCHES = 1.0               # detik jeda antar request (alias tanpa rate limit)
 MAX_THREADS_PER_QUERY = 2                 # setting ClickHouse max_threads per request
 
+# Kategori weekly tidak mengikuti rentang perintah: dicek N minggu ISO penuh terakhir
+# (minggu berjalan tidak dihitung), dihitung dari tanggal report dijalankan.
+WEEKLY_LOOKBACK = 5
+
 # Alias HTTPS ClickHouse yang sertifikatnya tidak diverifikasi (disetujui sebelumnya).
 TLS_NO_VERIFY = {"ndmsl", "ndmsl_236", "ndmal_44", "kafka_inap"}
 

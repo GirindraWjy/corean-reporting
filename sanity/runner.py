@@ -11,9 +11,9 @@ from typing import Callable
 import openpyxl
 
 from .backends import ClickHouseBackend, PostgresBackend, conn_kind
-from .engine import Outcome, SideResult, TableRow, evaluate, make_periods
+from .engine import Outcome, SideResult, TableRow, evaluate, last_full_weeks, make_periods
 from .log import log
-from .settings import (BATCH_SIZE, MAX_THREADS_PER_QUERY, PAUSE_BETWEEN_BATCHES, RATE_LIMIT_PER_MIN,
+from .settings import (BATCH_SIZE, WEEKLY_LOOKBACK, MAX_THREADS_PER_QUERY, PAUSE_BETWEEN_BATCHES, RATE_LIMIT_PER_MIN,
                        TARGET_ALIAS, TLS_NO_VERIFY, Settings)
 
 
@@ -73,7 +73,8 @@ def run_checks(rows: list[TableRow], start: date, end: date, settings: Settings,
     done = [0]
     lock = threading.Lock()
     results: dict[tuple, SideResult] = {}
-    periods_for = {w: make_periods(start, end, w) for w in (False, True)}
+    periods_for = {False: make_periods(start, end, False), True: last_full_weeks(date.today(), WEEKLY_LOOKBACK)}
+    log.info("Periode harian %s s/d %s | weekly W%s s/d W%s", start, end, periods_for[True][0], periods_for[True][-1])
 
     def worker(alias: str, tasks):
         backend = None

@@ -22,7 +22,8 @@ from openpyxl.drawing.xdr import XDRPositiveSize2D
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils.units import pixels_to_EMU
 
-from .engine import Outcome, TableRow, label
+from .engine import Outcome, TableRow, label, last_full_weeks
+from .settings import WEEKLY_LOOKBACK
 
 FILL = {"OK": "C6EFCE", "NOK": "FFC7CE", "N/A": "D9D9D9", "ERROR": "FFEB9C"}
 FIRST_ROW = 6          # baris data pertama pada template
@@ -122,6 +123,9 @@ def write_report(rows: list[TableRow], outcomes: dict[int, Outcome], template: P
         ws.title = name[:31]
         ws["B3"] = name
         ws["B2"] = f"Periode: {start.isoformat()} s/d {end.isoformat()}"
+        if any(r.is_weekly for r in items):
+            weeks = last_full_weeks(date.today(), WEEKLY_LOOKBACK)
+            ws["B2"] = f"{ws['B2'].value} | Weekly: {label(weeks[0])} s/d {label(weeks[-1])}"
         ws.delete_rows(FIRST_ROW, ws.max_row - FIRST_ROW + 1)
         ws.column_dimensions["H"].width = EVIDENCE_WIDTH
         ws.column_dimensions["J"].width = REMARK_WIDTH
