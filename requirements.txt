@@ -1,0 +1,4 @@
+clickhouse-connect>=0.8,<1
+openpyxl>=3.1,<4
+psycopg[binary]>=3.1
+paramiko>=3
