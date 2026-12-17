@@ -223,8 +223,8 @@ def evaluate(row: TableRow, periods: list[Period], src: SideResult | None, tgt: 
             s, t = src.counts.get(p, 0), tgt.counts.get(p, 0)
             if s == t and s > 0:
                 continue
-            if s == 0 and t == 0:
-                src_bad = tgt_bad = True
+            if s == 0 and t == 0:  # target ikut kosong karena source kosong
+                src_bad = True
                 diffs.append(f"{label(p)} src=0 tgt=0")
             elif s == 0:
                 src_bad = True
@@ -232,8 +232,8 @@ def evaluate(row: TableRow, periods: list[Period], src: SideResult | None, tgt: 
             elif t == 0:
                 tgt_bad = True
                 diffs.append(f"{label(p)} src={s} tgt=0")
-            else:
-                src_bad = tgt_bad = True
+            else:  # dua sisi ada data tapi beda: target harus mengikuti source
+                tgt_bad = True
                 diffs.append(f"{label(p)} src={s} tgt={t}")
         s_status = NOK if src_bad else OK
         t_status = NOK if tgt_bad else OK

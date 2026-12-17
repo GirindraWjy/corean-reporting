@@ -22,9 +22,10 @@ class T(unittest.TestCase):
         o = evaluate(row(), D, ok(10, 5), ok(10, 5))
         self.assertEqual((o.source_status, o.target_status), ("OK", "OK"))
 
-    def test_diff_both_nok(self):
-        o = evaluate(row(), D, ok(1000, 5), ok(999, 5))
-        self.assertEqual((o.source_status, o.target_status), ("NOK", "NOK"))
+    def test_diff_target_nok(self):
+        for t in (999, 1001):
+            o = evaluate(row(), D, ok(1000, 5), ok(t, 5))
+            self.assertEqual((o.source_status, o.target_status), ("OK", "NOK"))
 
     def test_source_zero(self):
         o = evaluate(row(), D, ok(0, 5), ok(3, 5))
@@ -34,8 +35,12 @@ class T(unittest.TestCase):
         o = evaluate(row(), D, ok(4, 5), ok(0, 5))
         self.assertEqual((o.source_status, o.target_status), ("OK", "NOK"))
 
-    def test_both_zero(self):
+    def test_both_zero_source_nok(self):
         o = evaluate(row(), D, ok(0, 5), ok(0, 5))
+        self.assertEqual((o.source_status, o.target_status), ("NOK", "OK"))
+
+    def test_both_zero_and_diff(self):
+        o = evaluate(row(), D, ok(0, 5), ok(0, 4))
         self.assertEqual((o.source_status, o.target_status), ("NOK", "NOK"))
 
     def test_asset(self):
